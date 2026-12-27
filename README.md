@@ -38,7 +38,11 @@ You need [Node.js](https://nodejs.org) 22.19 or later. To put it online, you als
 
 3. `npm run map` makes the map. For the town in the example, that takes about ten seconds.
 4. `npm run dev` runs it on your computer, at http://localhost:8787.
-5. `npx wrangler login` and then `npm run deploy` put it online. The first time, this also makes the database and writes its ID into `wrangler.jsonc`. If you publish your copy of this code, leave that line out: nobody else can use your database. So far, this step has only been tried as a dry run.
+5. `npx wrangler login` and then `npm run deploy` put it online. When asked whether to go on, answer `y`.
+
+   The address is `https://untitled-map.<name>.workers.dev`. To change the `untitled-map` part, change `name` in `wrangler.jsonc`. Your Cloudflare account has one `<name>`. If it has none yet, you are asked to choose it here. Everyone who opens the map sees it, so if you would rather not say who you are, pick one that does not tell. After you choose a name for the first time, the address takes a few minutes to work.
+
+   The first time, this also makes the database and writes its ID into `wrangler.jsonc`. If you publish your copy of this code, leave that line out: nobody else can use your database.
 
 After a change in `town.json`, or to get newer streets, repeat steps 3 and 5.
 
