@@ -20,10 +20,9 @@ const en = {
   farther: 'Zoom out',
   ask: 'About this map',
   about: [
-    'Small things that someone could take care of. If you feel like it and it is safe, do one.',
-    'Nobody can tell who placed a mark. Stay away from marks in the dark, or where no one else is around. Use this map at your own risk.',
-    'This map keeps where a mark is, what it is, and when it fades. It does not keep who placed it or who took care of it.',
-    'If a mark bothers you, tap it and choose “Already taken care of”. It goes away.'
+    'People leave a mark where they see litter, something dropped, and the like. Someone passing by takes care of it, if they feel like it.',
+    'Whether you took care of it or found it done, tap the mark and choose “Already taken care of”. It goes away. A mark that bothers you can be removed the same way.',
+    'This map does not record who placed a mark or who took care of it. A stranger may have placed it, so stay away from marks in the dark, or where no one else is around. Use this map at your own risk.'
   ],
   contact: 'Contact',
   close: 'Close',
@@ -37,13 +36,13 @@ const en = {
 const ja = {
   title: '（名前なし）',
   hint: '地図を押すと、印を置けます。',
-  near: 'もう少し近づくと、印が見えます。',
+  near: '地図を拡大すると、印が見えます。',
   placed: '置きました。',
   already: 'もう印があります。',
   off: '印を置けるのは、道と公園です。',
   crowded: 'この辺りには、もうたくさんの印があります。',
   busy: '続けて押しすぎたようです。1分ほど待ってください。',
-  failed: '今はつながりません。またあとで。',
+  failed: 'つながりませんでした。あとでもう一度お試しください。',
   here: '今いる場所',
   lost: '場所がわかりませんでした。',
   outside: '今いる場所は、この地図の外です。',
@@ -52,14 +51,13 @@ const ja = {
   done: '片づいていた',
   fades: n => `あと${n}日で、自然に消えます。`,
   gone: n => `この24時間に片づいた印：${n}`,
-  closer: '近づく',
-  farther: '離れる',
+  closer: '拡大',
+  farther: '縮小',
   ask: 'この地図について',
   about: [
-    'だれかが片づけられる、小さなことの地図です。気が向いて、安全なときに、ひとつどうぞ。',
-    'だれが置いた印かは、わかりません。暗いときや、人通りのない所の印には、近づかないでください。この地図は、ご自身の責任でお使いください。',
-    'この地図に残るのは、印の場所と種類、消える時刻です。だれが置いたか、だれが片づけたかは残りません。',
-    '困る印があれば、その印を押して「片づいていた」を選んでください。消えます。'
+    'ゴミや落としものなどを見かけた人が印を置き、通りかかった人が、気が向いたら片づける地図です。',
+    '片づけたときも、もう片づいていたときも、印を押して「片づいていた」を選ぶと消えます。置かれて困る印も、同じように消せます。',
+    'だれが置いたか、だれが片づけたかは、記録していません。知らない人が置いた印なので、暗い時間帯や、人通りのない場所では、近づかないでください。ご利用は、ご自身の責任でお願いします。'
   ],
   contact: '連絡先',
   close: '閉じる',
@@ -67,7 +65,7 @@ const ja = {
     trash: ['ゴミ', '針や割れたガラスには触らず、市の窓口へ。'],
     drain: ['排水口の落ち葉', '車道に出ずに届く範囲で。雨の最中はやめておきましょう。'],
     glove: ['落としもの', '見えやすい所に置いておくだけで大丈夫です。'],
-    cart: ['戻っていないカート', '']
+    cart: ['置きっぱなしのカート', '']
   }
 }
 // To add a language, write its words like the ones above and list it here
