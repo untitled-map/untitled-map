@@ -47,6 +47,13 @@ const area = () => {
 }
 
 const shown = new Map()
+// Taken care of, by me or by someone else: the mark fades, and the place is bright for a moment
+const brighten = (id, marker) => {
+  shown.delete(id)
+  marker.closePopup()
+  marker.getElement()?.classList.add('gone')
+  setTimeout(() => marker.remove(), 3000)
+}
 let turn = 0, tooFar = false
 const load = async () => {
   const mine = ++turn, a = area()
@@ -63,7 +70,13 @@ const load = async () => {
   if (mine !== turn) return // the map has moved while waiting
   $('gone').textContent = words.gone(r.gone)
   const ids = new Set(r.marks.map(m => m.id))
-  shown.forEach((marker, id) => { if (!ids.has(id)) { marker.remove(); shown.delete(id) } })
+  shown.forEach((marker, id) => {
+    if (ids.has(id)) return
+    const { lat, lng } = marker.getLatLng(), [x, y] = tile(14, lat, lng), asked = x >= a[0] && x < a[2] + 1 && y >= a[1] && y < a[3] + 1
+    if (asked && marker.options.expires > Date.now() / 1000) return brighten(id, marker)
+    marker.remove()
+    shown.delete(id)
+  })
   for (const m of r.marks) if (ICONS[m.kind] && !shown.has(m.id)) shown.set(m.id, draw(m))
 }
 
@@ -93,16 +106,14 @@ const BUBBLE = { minWidth: 200, maxWidth: 240, autoPanPaddingTopLeft: [5, 56] } 
 
 const draw = m => {
   const [label, care] = words.kinds[m.kind]
-  const marker = L.marker([m.lat, m.lon], { title: label, alt: label, icon: L.divIcon({ className: 'mark', html: `<span>${ICONS[m.kind]}</span>`, iconSize: [36, 36], popupAnchor: [0, -10] }) }).addTo(map)
+  const marker = L.marker([m.lat, m.lon], { expires: m.expires, title: label, alt: label, icon: L.divIcon({ className: 'mark', html: `<span>${ICONS[m.kind]}</span>`, iconSize: [36, 36], popupAnchor: [0, -10] }) }).addTo(map)
   marker.bindPopup(() => sheet(
     make('strong', label),
     make('p', [care, words.fades(Math.max(1, Math.ceil((m.expires - Date.now() / 1000) / 86400)))].filter(Boolean).join(' ')),
     button(words.done, 'done', async () => {
       await call('settle', { id: m.id })
-      marker.closePopup()
-      marker.getElement()?.classList.add('gone')
-      shown.delete(m.id)
-      setTimeout(() => { marker.remove(); load() }, 900)
+      brighten(m.id, marker)
+      load()
     })
   ), BUBBLE)
   return marker
