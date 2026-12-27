@@ -19,7 +19,10 @@ const dark = matchMedia('(prefers-color-scheme: dark)')
 let ground
 const paint = () => {
   ground?.remove()
-  ground = protomapsL.leafletLayer({ url: '/map/{z}/{x}/{y}.mvt', maxDataZoom: 15, flavor: dark.matches ? 'dark' : 'light', lang: language, bounds, attribution: '' }).addTo(map)
+  ground = protomapsL.leafletLayer({ url: '/map/{z}/{x}/{y}.mvt', maxDataZoom: 15, flavor: dark.matches ? 'dark' : 'light', lang: language, bounds, attribution: '' })
+  // Parks, schools and the like get their names where the streets leave room
+  ground.labelRules.push({ dataLayer: 'signs', filter: (z, f) => f.props.min_zoom <= z, symbolizer: new protomapsL.CenteredTextSymbolizer({ labelProps: ['name:' + language, 'name'], font: '400 11px sans-serif', lineHeight: 1.3, fill: dark.matches ? '#66755f' : '#5d7355', stroke: dark.matches ? '#1f1f1f' : '#f3f3f0', width: 2 }) })
+  ground.addTo(map)
 }
 dark.addEventListener('change', paint)
 paint()

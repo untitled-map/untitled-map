@@ -1,11 +1,14 @@
 // npm test: runs the worker against a local, temporary database
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
+import { VectorTile } from '@mapbox/vector-tile'
+import { PbfReader, PbfWriter } from 'pbf'
 import { getPlatformProxy } from 'wrangler'
 import { tile } from '../public/tile.js'
 import { all } from '../public/words.js'
 import worker from '../src/worker.js'
 import { places } from '../tools/places.mjs'
+import { signs } from '../tools/signs.mjs'
 
 const proxy = await getPlatformProxy({ persist: false })
 const LAT = 46.05, LON = 14.505, SITE = 'https://map.example'
@@ -126,6 +129,15 @@ const tests = {
     assert.equal(await place('trash', ...at(3000, 3400)), 'placed')
     assert.equal(await place('trash', ...at(3000, 1000)), 'placed')
     table = usual
+  },
+  'names parks and schools, once each, but no shops': async () => {
+    const poi = (kind, name, x, y, more) => ({ type: 1, extent: 4096, properties: { kind, name, min_zoom: 14, ...more }, loadGeometry: () => [[{ x, y }]] })
+    const all = [poi('park', 'Tivoli', 100, 200, { 'name:ja': 'チボリ', website: 'x' }), poi('cafe', 'Coffee', 1, 1), poi('park', undefined, 2, 2), poi('school', 'Šola', -30, 4100), poi('park', 'Tivoli', 900, 900)]
+    const write = pois => { const to = new PbfWriter(); signs({ layers: pois ? { pois: { length: pois.length, feature: i => pois[i] } } : {} }, to); return new VectorTile(new PbfReader(to.finish())).layers.signs }
+    const l = write(all), read = Array.from({ length: l.length }, (_, i) => l.feature(i)).map(f => [f.type, { ...f.properties }, ...f.loadGeometry().flat().map(({ x, y }) => [x, y])])
+    assert.equal(l.extent, 4096)
+    assert.deepEqual(read, [[1, { name: 'Tivoli', min_zoom: 14, 'name:ja': 'チボリ' }, [100, 200]], [1, { name: 'Šola', min_zoom: 14 }, [-30, 4100]]])
+    for (const none of [undefined, [], [all[1]]]) assert.equal(write(none), undefined)
   },
   'says everything in every language': async () => {
     const keys = o => Object.entries(o).map(([k, v]) => typeof v === 'object' ? k + '(' + keys(v) + ')' : k + ':' + typeof v).join()

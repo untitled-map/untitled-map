@@ -46,6 +46,8 @@ You need [Node.js](https://nodejs.org) 22.19 or later. To put it online, you als
 
 After a change in `town.json`, or to get newer streets, repeat steps 3 and 5.
 
+The map names streets, and also parks, schools, stations and the like, but no shops. The list is at the top of `tools/signs.mjs`.
+
 Cloudflare's free plan allows 100,000 requests and 5 million database rows read a day. With 300 marks in the town of the example, the rows run out first, after roughly 4,000 visits. When the day's share is used up, the map stops working until midnight UTC, and nothing is charged. One network can read about 120 times and write about 20 times a minute (see `wrangler.jsonc`). That slows down a flood, but it does not stop a determined one.
 
 ## Where marks can go
