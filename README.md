@@ -17,7 +17,7 @@ There are no accounts, names, points, rankings, photos, comments or cookies, and
 
 Cloudflare always keeps a history of the database, for 7 days on the free plan and 30 days on the paid one. With it, the person who runs the map could see marks that are gone, and when they came and went.
 
-“Where I am” only moves the map, and the position is not sent. But the page loads the part of the map that is on the screen, so the server can tell roughly where someone is looking, to about half a kilometer.
+“Where I am” only moves the map and draws a dot, which follows while the page is open. The position is not sent. But the page loads the part of the map that is on the screen, so the server can tell roughly where someone is looking, to about half a kilometer.
 
 ## Use it for your town
 

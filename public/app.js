@@ -141,10 +141,32 @@ about.append(button(words.close, 'done', () => about.close()))
 $('ask').ariaLabel = $('ask').title = words.ask
 $('ask').onclick = () => about.showModal()
 
-// The location stays in the browser; it only moves the map
-$('here').onclick = () => map.locate({ enableHighAccuracy: true, timeout: 10000 })
-map.on('locationfound', e => bounds.contains(e.latlng) ? map.setView(e.latlng, 17) : note(words.outside))
-map.on('locationerror', () => note(words.lost))
+// The location stays in the browser. It moves the map once, and draws a dot that follows while the page is open
+const haze = L.circle(town.center, { className: 'haze', interactive: false }), dot = L.circleMarker(town.center, { className: 'dot', radius: 7, interactive: false })
+let asked = false
+$('here').onclick = () => {
+  asked = true
+  map.stopLocate()
+  map.locate({ watch: true, enableHighAccuracy: true, timeout: 10000 })
+}
+map.on('locationfound', ({ latlng, accuracy }) => {
+  const inside = bounds.contains(latlng)
+  if (inside) {
+    haze.setLatLng(latlng).setRadius(accuracy).addTo(map)
+    dot.setLatLng(latlng).addTo(map)
+  } else {
+    haze.remove()
+    dot.remove()
+  }
+  if (!asked) return
+  asked = false
+  if (inside) map.setView(latlng, Math.max(17, map.getZoom()))
+  else note(words.outside)
+})
+map.on('locationerror', () => {
+  if (asked) note(words.lost)
+  asked = false
+})
 
 map.on('moveend', load)
 setInterval(() => { if (!document.hidden) load() }, 60000)
