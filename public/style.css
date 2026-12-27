@@ -1,0 +1,44 @@
+:root { --ink: #2b2a27; --sub: #67645c; --card: #fffdf8; --line: #d9d4c7; --leaf: #a8622a }
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #ebe8e0; --sub: #aba79c; --card: #262724; --line: #43443f; --leaf: #d99a5b }
+}
+* { box-sizing: border-box }
+html, body { height: 100%; margin: 0 }
+body { font: 15px/1.6 system-ui, "Hiragino Sans", sans-serif; color: var(--ink); background: var(--card) }
+@media (prefers-color-scheme: dark) { .leaflet-tile-pane { filter: brightness(1.6) } }
+#map { position: absolute; inset: 0; background: var(--card); font: inherit; cursor: default }
+
+#note, #gone, #here, #ask { position: absolute; z-index: 500; margin: 0; padding: 6px 14px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 18px }
+#note { top: 12px; left: 12px; max-width: calc(100% - 80px); font-size: 14px }
+#gone { bottom: 34px; left: 50%; translate: -50%; font-size: 14px; white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums }
+#gone:empty, #note:empty { display: none }
+#here { bottom: 78px; right: 12px; font: inherit; font-size: 14px; cursor: pointer }
+#ask { top: 84px; right: 10px; width: 36px; height: 36px; padding: 0; font: inherit; cursor: pointer }
+
+.leaflet-bar { border: 1px solid var(--line) !important }
+.leaflet-bar a, .leaflet-bar a:hover, .leaflet-bar a.leaflet-disabled { background: var(--card); color: var(--ink); border-color: var(--line) }
+.leaflet-container .leaflet-control-attribution { background: var(--card); color: var(--sub); font-size: 10px }
+.leaflet-container .leaflet-control-attribution a { color: inherit }
+
+.mark { display: grid; place-items: center; border-radius: 50% }
+/* Some emoji are dark, so they sit on a light circle in dark mode too */
+.mark span, .icon { display: grid; place-items: center; width: 30px; height: 30px; font-size: 16px; background: #f3efe5; border-radius: 50% }
+.mark span { box-shadow: 0 1px 3px #0006; transition: opacity .9s, scale .9s }
+.mark.gone span { opacity: 0; scale: .4 }
+
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--card); color: var(--ink) }
+.leaflet-popup-content { margin: 14px 16px; font-size: 14px; line-height: 1.6 }
+.leaflet-popup-content p { margin: 2px 0 10px; color: var(--sub) }
+.choices { display: grid; grid-template-columns: 1fr; gap: 6px }
+.leaflet-popup-content button, dialog button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 4px 12px; font: inherit; text-align: left; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 10px; cursor: pointer }
+button.done { justify-content: center }
+
+dialog { max-width: min(360px, calc(100% - 32px)); padding: 20px 22px; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 14px }
+dialog::backdrop { background: #0007 }
+dialog h1 { margin: 0 0 8px; font-size: 17px }
+dialog p { margin: 0 0 12px }
+dialog a { display: block; margin: 0 0 14px; color: inherit }
+
+button:hover { border-color: var(--sub) !important }
+button:focus-visible, .mark:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px }
+@media (prefers-reduced-motion: reduce) { .mark span { transition: none } }

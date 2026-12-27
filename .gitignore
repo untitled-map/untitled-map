@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+.dev.vars*
+town.local.json
+public/map/
+.map-draft/
+public/vendor/

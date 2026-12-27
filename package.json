@@ -1,0 +1,21 @@
+{
+  "name": "untitled-map",
+  "private": true,
+  "type": "module",
+  "license": "Unlicense",
+  "engines": { "node": ">=22.19" },
+  "scripts": {
+    "map": "node tools/make-map.mjs",
+    "dev": "wrangler d1 migrations apply DB --local && wrangler dev",
+    "test": "node test/test.mjs",
+    "deploy": "wrangler deploy && wrangler d1 migrations apply DB --remote"
+  },
+  "devDependencies": {
+    "@mapbox/vector-tile": "3.0.0",
+    "leaflet": "1.9.4",
+    "pbf": "5.2.1",
+    "pmtiles": "4.5.0",
+    "protomaps-leaflet": "5.1.0",
+    "wrangler": "4.177.0"
+  }
+}
