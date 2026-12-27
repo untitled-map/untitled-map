@@ -21,6 +21,7 @@ const en = {
   ask: 'About this map',
   about: [
     'Small things that someone could take care of. If you feel like it and it is safe, do one.',
+    'Nobody can tell who placed a mark. Stay away from marks in the dark, or where no one else is around.',
     'This map keeps where a mark is, what it is, and when it fades. It does not keep who placed it or who took care of it.',
     'If a mark bothers you, tap it and choose “Already taken care of”. It goes away.'
   ],
@@ -56,6 +57,7 @@ const ja = {
   ask: 'この地図について',
   about: [
     'だれかが片づけられる、小さなことの地図です。気が向いて、安全なときに、ひとつどうぞ。',
+    'だれが置いた印かは、わかりません。暗いときや、人通りのない所の印には、近づかないでください。',
     'この地図に残るのは、印の場所と種類、消える時刻です。だれが置いたか、だれが片づけたかは残りません。',
     '困る印があれば、その印を押して「片づいていた」を選んでください。消えます。'
   ],

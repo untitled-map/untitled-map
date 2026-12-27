@@ -21,6 +21,8 @@ Cloudflare always keeps a history of the database, for 7 days on the free plan a
 
 ## Use it for your town
 
+A mark brings people to a place. Nobody can tell who placed it, so someone could use one to lure a person. Where dark or quiet streets are dangerous, do not run this, or keep the area small.
+
 You need [Node.js](https://nodejs.org) 22.19 or later. To put it online, you also need a [Cloudflare](https://www.cloudflare.com) account; the free plan should be enough to start with.
 
 1. Download this repository and run `npm install` in its folder.
