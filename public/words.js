@@ -29,7 +29,7 @@ const en = {
   kinds: {
     trash: ['Litter', 'Leave needles and broken glass to the city.'],
     drain: ['Leaves on a drain', 'Only what you can reach without stepping into the road, and not during a storm.'],
-    glove: ['Something dropped', 'Putting it where it is easy to see is enough.'],
+    glove: ['Something dropped', 'For a glove or the like, putting it where it is easy to see is enough. Take a wallet or keys to the police.'],
     cart: ['A stray shopping cart', '']
   }
 }
@@ -64,7 +64,7 @@ const ja = {
   kinds: {
     trash: ['ゴミ', '針や割れたガラスには触らず、市の窓口へ。'],
     drain: ['排水口の落ち葉', '車道に出ずに届く範囲で。雨の最中はやめておきましょう。'],
-    glove: ['落としもの', '見えやすい所に置いておくだけで大丈夫です。'],
+    glove: ['落としもの', '手袋などは、見えやすい所に置いておくだけで大丈夫です。財布や鍵は、警察へ。'],
     cart: ['置きっぱなしのカート', '']
   }
 }
