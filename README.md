@@ -19,6 +19,8 @@ Cloudflare always keeps a history of the database, for 7 days on the free plan a
 
 “Where I am” only moves the map and draws a dot, which follows while the page is open. The position is not sent. But the page loads the part of the map that is on the screen, so the server can tell roughly where someone is looking, to about half a kilometer.
 
+The first time someone opens the map, the “?” window opens by itself. That it has been closed is kept only in their browser, and is not sent.
+
 ## Use it for your town
 
 A mark brings people to a place. Nobody can tell who placed it, so someone could use one to lure a person. Where dark or quiet streets are dangerous, do not run this, or keep the area small.

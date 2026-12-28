@@ -154,6 +154,11 @@ if (/^(https:|mailto:)/.test(town.contact)) {
 about.append(button(words.close, 'done', () => about.close()))
 $('ask').ariaLabel = $('ask').title = words.ask
 $('ask').onclick = () => about.showModal()
+// It opens by itself until it has been closed once. Only the browser remembers that
+let seen
+try { seen = localStorage.seen } catch {} // some people switch the storage off
+about.onclose = () => { try { localStorage.seen = 1 } catch {} }
+if (!seen) about.showModal()
 
 // The location stays in the browser. It moves the map once, and draws a dot that follows while the page is open
 const haze = L.circle(town.center, { className: 'haze', interactive: false }), dot = L.circleMarker(town.center, { className: 'dot', radius: 7, interactive: false })
