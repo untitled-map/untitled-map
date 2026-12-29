@@ -21,8 +21,6 @@ Cloudflare always keeps a history of the database, for 7 days on the free plan a
 
 The first time someone opens the map, the “?” window opens by itself. That it has been closed is kept only in their browser, and is not sent.
 
-Once “Where I am” has found someone, the map opens where they are from then on, with the dot. It does not ask for a location before the button is pressed. That the button was used is also kept only in their browser. Where they were is not kept.
-
 ## Use it for your town
 
 A mark brings people to a place. Nobody can tell who placed it, so someone could use one to lure a person. Where dark or quiet streets are dangerous, do not run this, or keep the area small.
