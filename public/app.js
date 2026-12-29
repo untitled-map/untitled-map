@@ -154,20 +154,27 @@ if (/^(https:|mailto:)/.test(town.contact)) {
 about.append(button(words.close, 'done', () => about.close()))
 $('ask').ariaLabel = $('ask').title = words.ask
 $('ask').onclick = () => about.showModal()
-// It opens by itself until it has been closed once. Only the browser remembers that
-let seen
-try { seen = localStorage.seen } catch {} // some people switch the storage off
-about.onclose = () => { try { localStorage.seen = 1 } catch {} }
-if (!seen) about.showModal()
+// Two things are remembered, and only by the browser. Some people switch its storage off
+const recall = key => { try { return localStorage[key] } catch {} }
+const remember = key => { try { localStorage[key] = 1 } catch {} }
+const forget = key => { try { localStorage.removeItem(key) } catch {} }
+
+// It opens by itself until it has been closed once
+about.onclose = () => remember('seen')
+if (!recall('seen')) about.showModal()
 
 // The location stays in the browser. It moves the map once, and draws a dot that follows while the page is open
 const haze = L.circle(town.center, { className: 'haze', interactive: false }), dot = L.circleMarker(town.center, { className: 'dot', radius: 7, interactive: false })
-let asked = false
-$('here').onclick = () => {
-  asked = true
+let asked = false, opening = false
+const locate = () => {
   map.stopLocate()
   map.locate({ watch: true, enableHighAccuracy: true, timeout: 10000 })
 }
+$('here').onclick = () => {
+  asked = true
+  locate()
+}
+map.on('movestart popupopen', () => { opening = false }) // someone is looking around already, so the map stays with them
 map.on('locationfound', ({ latlng, accuracy }) => {
   const inside = bounds.contains(latlng)
   if (inside) {
@@ -177,15 +184,21 @@ map.on('locationfound', ({ latlng, accuracy }) => {
     haze.remove()
     dot.remove()
   }
-  if (!asked) return
-  asked = false
-  if (inside) map.setView(latlng, Math.max(17, map.getZoom()))
-  else note(words.outside)
+  if (asked) remember('here')
+  if (inside && (asked || opening)) map.setView(latlng, Math.max(17, map.getZoom()))
+  else if (asked) note(words.outside)
+  asked = opening = false
 })
-map.on('locationerror', () => {
+map.on('locationerror', ({ code }) => {
   if (asked) note(words.lost)
-  asked = false
+  if (code === 1) forget('here') // not allowed any more
+  asked = opening = false
 })
+// Once the button has found someone, the map opens where they are. Before that, nobody is asked for a location
+if (recall('here')) {
+  opening = true
+  locate()
+}
 
 map.on('moveend', load)
 setInterval(() => { if (!document.hidden) load() }, 60000)
